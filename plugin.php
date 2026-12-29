@@ -3,7 +3,7 @@
 Plugin Name: Generate QR Code
 Plugin URI: https://github.com/SachinSAgrawal/YOURLS-Generate-QRCode
 Description: Shows a customizable QR code generator directly upon link generation and afterwards
-Version: 1.1
+Version: 1.2
 Author: Sachin Agrawal
 Author URI: https://sachinsagrawal.github.io/
 */
@@ -93,6 +93,28 @@ function qr_plugin_print_scripts() {
         }
 
         if (!shortUrl) return;
+
+        // Open the native share menu when the shortened link is tapped
+        const linkInput = isStandalone ? null : targetContainer.querySelector('.input-group input');
+        if (linkInput && navigator.share) {
+            // Keep the original color since read-only fields get a different one
+            linkInput.style.backgroundColor = getComputedStyle(linkInput).backgroundColor;
+
+            // Prevent editing so a tap does not bring up the keyboard
+            linkInput.readOnly = true;
+            linkInput.style.cursor = 'pointer';
+            linkInput.addEventListener('click', () => {
+                // Ignore the error thrown when the menu is dismissed
+                navigator.share({ url: shortUrl }).catch(() => {});
+            });
+
+            // Add the hint above the info and stats line
+            const shareHint = document.createElement('span');
+            shareHint.className = 'info';
+            shareHint.style.display = 'block';
+            shareHint.textContent = 'Tap link to share or click the button to copy';
+            linkInput.closest('.input-group').after(shareHint);
+        }
 
         // Define options data once to avoid coding dropdowns twice
         const formGroups = [

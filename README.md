@@ -13,6 +13,7 @@ This plugin requires that the Sleeky frontend is installed, as this plugin injec
 ## Usage
 
 Once you click the 'Shorten' button, a screen will appear with your shortened link and a copy button. <br>
+Tap the link to open your device's share menu, or click the button to copy it. <br>
 Below that will be a place where you can customize your QR code (see the options below) and download it.
 
 Say that you forgot to download the QR code on that screen, do not worry. <br>
@@ -22,6 +23,8 @@ This will bring up a generation screen with the same options as before.
 All generation takes place locally in the browser, and changes update live.
 
 If Ozh's [Force Lowercase](https://github.com/YOURLS/force-lowercase) plugin is active, links are encoded in uppercase to fit QR alphanumeric mode, making for a denser code.
+
+The share menu requires HTTPS and a browser that supports the [Web Share API](https://developer.mozilla.org/en-US/docs/Web/API/Navigator/share). If it is unavailable, only the copy button is shown as usual.
 
 ### Options
 
